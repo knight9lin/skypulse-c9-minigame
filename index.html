@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyPulse — Cloud9 Booth Reflex &amp; Objective-Secure Mini-Game</title>
+  <meta name="description" content="45-second esports booth arcade mini-game built for Cloud9 x JetBrains Sky's The Limit Hackathon 2026.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="c9-mark">SP</span>
+        <div>
+          <div class="brand-name">SKYPULSE <span class="accent">BOOTH ARENA</span></div>
+          <div class="brand-sub">Cloud9 × JetBrains Event Mini-Game · 45s High-Stakes Reflex &amp; Objective Secure</div>
+        </div>
+      </div>
+      <div class="hud-pills">
+        <div class="hud-chip"><span class="k">SCORE</span><span class="v mono" id="hudScore">0</span></div>
+        <div class="hud-chip"><span class="k">COMBO</span><span class="v mono cyan" id="hudCombo">x1</span></div>
+        <div class="hud-chip"><span class="k">TIME</span><span class="v mono" id="hudTime">45.0s</span></div>
+        <div class="hud-chip"><span class="k">SHIELD</span><span class="v mono" id="hudShield">3</span></div>
+        <button class="btn btn-outline btn-sm" id="muteBtn" type="button">SFX: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="arena-layout">
+      <div class="stage-card">
+        <div class="arena-wrap">
+          <canvas id="arenaCanvas" width="960" height="540"></canvas>
+          <div class="overlay" id="startOverlay">
+            <div class="ov-card">
+              <div class="eyebrow">45-Second Live Event Booth Challenge</div>
+              <h1>Lock the Aegis Core.<br>Hold the Sky Arena.</h1>
+              <p class="ov-desc">
+                Move with <strong>WASD / Arrows</strong>, aim &amp; click to shatter Rogue Drones, press <strong>Q</strong> for Cloud Veil slow dome,
+                <strong>E</strong> for Jet Dash, and hit <strong>SPACE</strong> when the golden Aegis Core drops below <strong>320 HP</strong> for a massive Clutch Bonus.
+              </p>
+              <div class="role-row" id="roleRow"></div>
+              <div class="ov-actions">
+                <button class="btn btn-cyan" id="startGameBtn" type="button">Start 45s Booth Round (Space)</button>
+                <span class="seed-pill mono" id="seedLabel">DAILY SEED #20261221</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="overlay hidden" id="endOverlay">
+            <div class="ov-card end-card">
+              <div class="eyebrow" id="endBadge">PRO BOOTH MVP</div>
+              <div class="end-rank-row">
+                <div class="rank-box" id="endRank">S</div>
+                <div>
+                  <h2 id="endScoreTitle">4,820 PTS</h2>
+                  <p class="ov-desc" id="endSummary" style="margin-bottom:0;"></p>
+                </div>
+              </div>
+              <div class="end-stats" id="endStats"></div>
+              <div class="ov-actions">
+                <input class="input mono" id="pilotTag" maxlength="10" placeholder="TAG (e.g. C9FAN)" value="KNIGHT9" style="width:150px;">
+                <button class="btn btn-cyan" id="saveScoreBtn" type="button">Save to Booth Board</button>
+                <button class="btn btn-outline" id="rematchBtn" type="button">Instant Rematch</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ability-bar">
+          <div class="ab-slot"><span class="key">LMB</span><div><strong>Sky Bolt</strong><span id="cdFire">Ready</span></div></div>
+          <div class="ab-slot"><span class="key">Q</span><div><strong>Cloud Veil (Slow 62%)</strong><span id="cdCloud">Ready</span></div></div>
+          <div class="ab-slot"><span class="key">E</span><div><strong>Jet Dash</strong><span id="cdDash">Ready</span></div></div>
+          <div class="ab-slot gold"><span class="key">SPACE</span><div><strong>Aegis Lock (&le;320 HP)</strong><span id="cdCore">Standby</span></div></div>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <div class="eyebrow">Live Shoutcaster Feed</div>
+        <div class="feed-box mono" id="feedBox">Ready at Booth #1. Pick a role and press Start!</div>
+
+        <div class="divider"></div>
+        <div class="eyebrow">Booth Kiosk Leaderboard</div>
+        <div class="lb-list" id="lbList"></div>
+
+        <div class="divider"></div>
+        <div class="eyebrow">Controls Quick-Card</div>
+        <ul class="ctrl-list">
+          <li><strong>WASD / Arrows</strong> — Strafe arena</li>
+          <li><strong>Mouse Click</strong> — Fire directional Sky Bolt</li>
+          <li><strong>Q (Cloud Veil)</strong> — Slow drones in cyan zone</li>
+          <li><strong>E (Jet Dash)</strong> — Invulnerable burst blink</li>
+          <li><strong>SPACE (Aegis Lock)</strong> — Secure core at &le;320 HP!</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>SkyPulse</strong> · Original Event Mini-Game for Cloud9 × JetBrains Sky's The Limit Hackathon 2026 · 100% Original IP &amp; Assets · MIT License
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

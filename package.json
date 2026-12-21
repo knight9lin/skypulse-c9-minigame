@@ -1,0 +1,9 @@
+{
+  "name": "skypulse-c9-minigame",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SkyPulse — 45-Second Esports Booth Reflex & Objective-Secure Mini-Game (Cloud9 x JetBrains Hackathon 2026)",
+  "scripts": {
+    "test": "node --test tests/skypulse.test.mjs"
+  }
+}
